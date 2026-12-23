@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Tenant {
+  id            String   @id @default(uuid())
+  slug          String   @unique
+  name          String
+  domain        String?  @unique
+  ownerId       String?
+  logo          String?  
+
+  navbarColor   String?  @default("#111827") 
+  navTextColor  String?  @default("#ffffff") 
+  themeColor    String?  @default("#2563eb")
+  createdAt     DateTime @default(now())
+
+  pages        Page[]
+  products     Product[]
+  orders       Order[]
+  payments     Payment[]
+  amcBookings  AMCBooking[]
+}
+
+model Page {
+  id        String     @id @default(uuid())
+  tenantId  String
+  slug      String
+  title     String
+  content   Json       @default("{}")
+  root      Json?      
+  status    PageStatus @default(DRAFT)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, slug])
+  @@index([tenantId])
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  tenantId    String
+  name        String
+  description String?
+  price       Float
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+}
+
+model SupportMessage {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String?
+  topic     String?
+  message   String
+  status    String   @default("OPEN")
+  reply     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model FormSubmission {
+  id         String   @id @default(uuid())
+  formTitle  String
+  data       Json
+  status     String   @default("NEW")
+  createdAt  DateTime @default(now())
+}
+
+model AMCBooking {
+  id                String   @id @default(uuid())
+  tenantId          String?
+  planName          String
+  durationMonths    Int      @default(1)
+  amount            Float    @default(0)
+  customerName      String
+  customerPhone     String
+  customerEmail     String
+  address           String
+  notes             String?
+  paymentMethod     String   @default("COD")
+ paymentStatus String @default("PENDING")  
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  status            String   @default("PENDING")
+  createdAt         DateTime @default(now())
+
+  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+}
+
+model Order {
+  id            String   @id @default(uuid())
+  tenantId      String
+  customerName  String?
+  customerEmail String
+  customerPhone String?
+  address       String?
+  totalAmount   Float
+  status        String   @default("COD_PENDING")
+  paymentStatus String   @default("PENDING")   // 👈 add karo
+  items         Json
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+}
+
+model Payment {
+  id                String   @id @default(uuid())
+  tenantId          String?
+  amount            Float
+  currency          String   @default("INR")
+  status            String   @default("PENDING")
+  method            String   @default("ONLINE")
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  razorpaySignature String?
+
+  sourceType        String
+  sourceId          String?
+  metadata          Json?
+
+  customerName      String?
+  customerEmail     String?
+  customerPhone     String?
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([sourceType, sourceId])
+  @@index([status])
+}
+
+enum PageStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
