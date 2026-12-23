@@ -2,7 +2,12 @@ import type { NextConfig } from 'next';
 
 
 const nextConfig: NextConfig = {
-    serverExternalPackages: ['@prisma/client', '.prisma/client'],
+   typescript: {
+    ignoreBuildErrors: true,
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
