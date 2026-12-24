@@ -4051,7 +4051,112 @@ export const puckConfig: Config = {
     },
     // ✅ FORMFLOW — Yahan tak
 
-    // ✅ FORM BUILDER — Custom Form with Typography
+    // ✅ COLUMNS — Responsive 1/2/3/4 Columns
+    Columns: {
+      fields: {
+        columns: {
+          type: 'select',
+          label: 'Number of Columns',
+          options: [
+            { label: '1 Column', value: '1' },
+            { label: '2 Columns', value: '2' },
+            { label: '3 Columns', value: '3' },
+            { label: '4 Columns', value: '4' },
+          ],
+        },
+        gap: {
+          type: 'select',
+          label: 'Column Gap',
+          options: [
+            { label: 'Small (gap-4)', value: 'gap-4' },
+            { label: 'Medium (gap-8)', value: 'gap-8' },
+            { label: 'Large (gap-12)', value: 'gap-12' },
+          ],
+        },
+        paddingTop: {
+          type: 'select',
+          label: 'Padding Top',
+          options: [
+            { label: 'None', value: 'pt-0' },
+            { label: 'Small', value: 'pt-4' },
+            { label: 'Medium', value: 'pt-8' },
+            { label: 'Large', value: 'pt-16' },
+          ],
+        },
+        paddingBottom: {
+          type: 'select',
+          label: 'Padding Bottom',
+          options: [
+            { label: 'None', value: 'pb-0' },
+            { label: 'Small', value: 'pb-4' },
+            { label: 'Medium', value: 'pb-8' },
+            { label: 'Large', value: 'pb-16' },
+          ],
+        },
+        bgColor: {
+          type: 'custom',
+          label: 'Background Color',
+          render: ({ value, onChange }: any) => (
+            <ColorPickerField value={value} onChange={onChange} />
+          ),
+        },
+      },
+      defaultProps: {
+        columns: '3',
+        gap: 'gap-8',
+        paddingTop: 'pt-8',
+        paddingBottom: 'pb-8',
+        bgColor: 'transparent',
+      },
+      render: (props) => {
+        const colMap: Record<string, string> = {
+          '1': 'grid-cols-1',
+          '2': 'grid-cols-1 md:grid-cols-2',
+          '3': 'grid-cols-1 md:grid-cols-3',
+          '4': 'grid-cols-1 md:grid-cols-4',
+        };
+
+        const gridClass = colMap[props.columns] || 'grid-cols-1';
+
+        return (
+          <div
+            className={`w-full ${props.paddingTop} ${props.paddingBottom}`}
+            style={{ backgroundColor: props.bgColor }}
+          >
+            <div className='max-w-7xl mx-auto px-4'>
+              <div className={`grid ${gridClass} ${props.gap}`}>
+                <DropZone zone='columns-content' />
+              </div>
+            </div>
+          </div>
+        );
+      },
+    },
+
+    // ✅ COLUMN — Single Column Item (jo Columns ke andar drop hoga)
+    ColumnItem: {
+      fields: {
+        verticalAlign: {
+          type: 'select',
+          label: 'Vertical Alignment',
+          options: [
+            { label: 'Top', value: 'items-start' },
+            { label: 'Center', value: 'items-center' },
+            { label: 'Bottom', value: 'items-end' },
+          ],
+        },
+      },
+      defaultProps: {
+        verticalAlign: 'items-start',
+      },
+      render: (props) => {
+        return (
+          <div className={`flex flex-col ${props.verticalAlign} w-full`}>
+            <DropZone zone='column-content' />
+          </div>
+        );
+      },
+    },
   },
 
   // ✅ BUSINESS HOURS + TIME SLOT BOOKING
