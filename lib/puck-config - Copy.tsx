@@ -306,16 +306,20 @@ const ProductCardUI = ({
 const HorizontalProductCard = ({ product, enableCart, fontFamily }: any) => {
   const { addToCart } = useCart();
   const handleAdd = () => {
+    const cleanName = product.name || 'product';
+    const stableId = cleanName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+
     addToCart({
-      id: Math.random().toString(36).substr(2, 9),
-      name: product.name,
+      id: stableId,
+      name: cleanName,
       price: parseFloat(product.price?.replace(/[^0-9.]/g, '')) || 0,
-      imageUrl: product.image,
+      imageUrl: product.image || '',
       quantity: 1,
     });
-    alert(`${product.name || 'Product'} added to cart!`);
   };
-
   return (
     <div className='min-w-[240px] md:min-w-[280px] snap-start bg-white p-4 rounded-xl shadow-sm border border-gray-100'>
       <div className='h-48 bg-gray-100 rounded-lg mb-4 overflow-hidden'>
@@ -350,14 +354,19 @@ const HorizontalProductCard = ({ product, enableCart, fontFamily }: any) => {
 const ProductListItem = ({ item, enableCart }: any) => {
   const { addToCart } = useCart();
   const handleAdd = () => {
+    const cleanName = item.name || 'product';
+    const stableId = cleanName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+
     addToCart({
-      id: Math.random().toString(36).substr(2, 9),
-      name: item.name,
+      id: stableId,
+      name: cleanName,
       price: parseFloat(item.price?.replace(/[^0-9.]/g, '')) || 0,
-      imageUrl: item.image,
+      imageUrl: item.image || '',
       quantity: 1,
     });
-    alert(`${item.name || 'Product'} added to cart!`);
   };
 
   return (
