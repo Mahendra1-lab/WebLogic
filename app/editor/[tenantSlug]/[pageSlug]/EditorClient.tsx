@@ -353,7 +353,9 @@ export default function EditorClient({
   const [aiDataVersion, setAiDataVersion] = useState(0);
   const [pendingAiContent, setPendingAiContent] = useState<any[] | null>(null);
 
-  const liveUrl = `http://${tenantSlug}.localhost:3000${pageSlug === 'home' ? '' : `/${pageSlug}`}`;
+  // const liveUrl = `http://${tenantSlug}.localhost:3000${pageSlug === 'home' ? '' : `/${pageSlug}`}`;
+
+  const liveUrl = `/sites/${tenantSlug}${pageSlug === 'home' ? '/home' : `/${pageSlug}`}`;
 
   // ✅ AI content ko defaultProps + image fallback ke saath merge karo
   const handleApplyAiContent = (formattedContent: any[]) => {
