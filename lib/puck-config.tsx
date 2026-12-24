@@ -4051,7 +4051,7 @@ export const puckConfig: Config = {
     },
     // ✅ FORMFLOW — Yahan tak
 
-    // ✅ COLUMNS — Responsive 1/2/3/4 Columns
+    // ✅ COLUMNS — Auto 1/2/3/4 Columns
     Columns: {
       fields: {
         columns: {
@@ -4109,14 +4109,17 @@ export const puckConfig: Config = {
         bgColor: 'transparent',
       },
       render: (props) => {
-        const colMap: Record<string, string> = {
-          '1': 'grid-cols-1',
-          '2': 'grid-cols-1 md:grid-cols-2',
-          '3': 'grid-cols-1 md:grid-cols-3',
-          '4': 'grid-cols-1 md:grid-cols-4',
-        };
+        const count = Math.min(Math.max(parseInt(props.columns || '3'), 1), 4);
+        const gridCols =
+          count === 1
+            ? 'grid-cols-1'
+            : count === 2
+              ? 'grid-cols-1 md:grid-cols-2'
+              : count === 3
+                ? 'grid-cols-1 md:grid-cols-3'
+                : 'grid-cols-1 md:grid-cols-4';
 
-        const gridClass = colMap[props.columns] || 'grid-cols-1';
+        const zones = Array.from({ length: count }, (_, i) => i + 1);
 
         return (
           <div
@@ -4124,15 +4127,21 @@ export const puckConfig: Config = {
             style={{ backgroundColor: props.bgColor }}
           >
             <div className='max-w-7xl mx-auto px-4'>
-              <div className={`grid ${gridClass} ${props.gap}`}>
-                <DropZone zone='columns-content' />
+              <div className={`grid ${gridCols} ${props.gap}`}>
+                {zones.map((num) => (
+                  <div
+                    key={num}
+                    className='min-h-[100px] border border-dashed border-gray-400 rounded-lg p-2'
+                  >
+                    <DropZone zone={`column-${num}`} />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         );
       },
     },
-
     // ✅ COLUMN — Single Column Item (jo Columns ke andar drop hoga)
     ColumnItem: {
       fields: {
