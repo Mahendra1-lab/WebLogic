@@ -1,3 +1,4 @@
+// lib/FormFlowEmbed.tsx
 'use client';
 
 import { useEffect, useRef } from 'react';
@@ -19,7 +20,6 @@ export default function FormFlowEmbed({
     const container = containerRef.current;
     if (!container || !formId) return;
 
-    // Script load karein
     const script = document.createElement('script');
     script.src = 'https://logicflow.logicmines.in/embed.js';
     script.async = true;
@@ -28,7 +28,6 @@ export default function FormFlowEmbed({
       // @ts-ignore
       if (window.FormFlow) {
         // @ts-ignore
-        // Sahi API: createWidget(element, slug, options)
         window.FormFlow.createWidget(container, formId, {
           mode: 'inline',
         });
