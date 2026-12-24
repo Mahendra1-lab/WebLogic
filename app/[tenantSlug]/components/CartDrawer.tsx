@@ -109,7 +109,7 @@ export default function CartDrawer({ tenantSlug }: { tenantSlug: string }) {
                 <span>${cartTotal.toFixed(2)}</span>
               </div>
               <Link
-                href={`/checkout`}
+                href={`/sites/${tenantSlug}/checkout`}
                 className='block w-full text-center bg-black text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition'
                 onClick={() => setIsOpen(false)}
               >
