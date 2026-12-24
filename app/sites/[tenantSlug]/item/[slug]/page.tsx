@@ -221,7 +221,7 @@ export default async function ItemDetailPage({
       >
         <div className='max-w-7xl mx-auto flex justify-between items-center'>
           <a
-            href={`http://${tenantSlug}.localhost:3000`}
+            href={`/sites/${tenantSlug}/home`}
             className='font-bold text-xl hover:opacity-80 transition flex items-center gap-2'
           >
             {tenant.logo ? (
@@ -238,8 +238,8 @@ export default async function ItemDetailPage({
             {sortedPages.map((p: any) => (
               <a
                 key={p.id}
-                href={`http://${tenantSlug}.localhost:3000${
-                  p.slug === '/' || p.slug === 'home' ? '' : `/${p.slug}`
+                href={`/sites/${tenantSlug}${
+                  p.slug === '/' || p.slug === 'home' ? '/home' : `/${p.slug}`
                 }`}
                 className='hover:text-blue-400 transition'
               >
@@ -258,7 +258,7 @@ export default async function ItemDetailPage({
             </h1>
             <p className='text-gray-600 mb-8'>This item could not be found.</p>
             <Link
-              href='/'
+              href={`/sites/${tenantSlug}/home`}
               className='inline-block bg-black text-white font-bold px-8 py-3 rounded-xl hover:bg-gray-800'
             >
               ← Back to Home
@@ -348,13 +348,13 @@ export default async function ItemDetailPage({
               {/* CTA Buttons */}
               <div className='flex gap-4'>
                 <Link
-                  href={`/checkout?item=${slug}`}
+                  href={`/sites/${tenantSlug}/checkout?item=${slug}`}
                   className='inline-block bg-black text-white font-bold px-8 py-3 rounded-xl hover:bg-gray-800'
                 >
                   Buy Now
                 </Link>
                 <Link
-                  href='/'
+                  href={`/sites/${tenantSlug}/home`}
                   className='inline-block bg-white border border-gray-300 text-gray-900 font-bold px-8 py-3 rounded-xl hover:bg-gray-50'
                 >
                   ← Back to Home

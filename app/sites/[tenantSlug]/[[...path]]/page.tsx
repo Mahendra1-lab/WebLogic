@@ -14,7 +14,7 @@ export default async function TenantPage({
 }) {
   const { tenantSlug, path } = await params;
 
-  // 👇 FIX 1: Home page ke liye slug '/' hota hai, 'home' nahi.
+  // Home page ke liye slug '/' hota hai, 'home' nahi.
   const slug = path ? path.join('/') : '/';
 
   const tenant = await prisma.tenant.findUnique({
@@ -39,7 +39,7 @@ export default async function TenantPage({
       return timeA - timeB;
     });
 
-  // 👇 FIX 2: Agar exact match nahi mila, toh backup ke liye 'home' bhi check karein
+  // Agar exact match nahi mila, toh backup ke liye 'home' bhi check karein
   const page = tenant.pages.find(
     (p) => p.slug === slug || (slug === '/' && p.slug === 'home'),
   );
@@ -76,7 +76,7 @@ export default async function TenantPage({
         <div className='max-w-7xl mx-auto flex justify-between items-center'>
           {/* Logo / Brand Name */}
           <a
-            href={`http://${tenantSlug}.localhost:3000`}
+            href={`/sites/${tenantSlug}/home`}
             className='font-bold text-xl hover:opacity-80 transition flex items-center gap-2'
           >
             {tenant.logo ? (
@@ -95,8 +95,8 @@ export default async function TenantPage({
             {sortedPages.map((p: any) => (
               <a
                 key={p.id}
-                href={`http://${tenantSlug}.localhost:3000${
-                  p.slug === '/' || p.slug === 'home' ? '' : `/${p.slug}`
+                href={`/sites/${tenantSlug}${
+                  p.slug === '/' || p.slug === 'home' ? '/home' : `/${p.slug}`
                 }`}
                 className='hover:text-blue-400 transition'
               >

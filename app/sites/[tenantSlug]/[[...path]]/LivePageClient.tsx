@@ -22,9 +22,7 @@ export default function LivePageClient({
       ? page.content
       : { content: [], root: { props: {} } };
 
-  // ====================================================
   // ✅ MENU ORDER FIX: Home pehle, About us dusre, baaki baad me
-  // ====================================================
   const pages = [...(tenant.pages || [])];
 
   const homePage = pages.find(
@@ -86,13 +84,13 @@ export default function LivePageClient({
   return (
     <>
       {/* ====================================================
-          NAVIGATION BAR (MENU) — ONLY THIS SECTION CHANGED
+          NAVIGATION BAR (MENU) — PATH BASED LINKS
          ==================================================== */}
       <nav className='bg-[#3b7474] text-white shadow-md sticky top-0 z-50'>
         <div className='max-w-7xl mx-auto px-6 h-16 flex justify-between items-center'>
           {/* Brand / Logo */}
           <a
-            href={`http://${tenantSlug}.localhost:3000`}
+            href={`/sites/${tenantSlug}/home`}
             className='font-bold text-xl text-white'
           >
             {tenant.name}
@@ -103,8 +101,8 @@ export default function LivePageClient({
             {sortedPages.map((p: any) => (
               <a
                 key={p.id}
-                href={`http://${tenantSlug}.localhost:3000${
-                  p.slug === 'home' ? '' : `/${p.slug}`
+                href={`/sites/${tenantSlug}${
+                  p.slug === 'home' ? '/home' : `/${p.slug}`
                 }`}
                 className='hover:text-gray-200 transition-colors'
               >

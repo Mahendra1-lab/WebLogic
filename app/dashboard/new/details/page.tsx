@@ -4,7 +4,6 @@ import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createSite } from '../actions';
 
-// 👇 1. Andar wala Component (useSearchParams isme hai)
 function SiteDetailsContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -25,11 +24,11 @@ function SiteDetailsContent() {
     if (!siteName || !siteSlug) return alert('Please fill site name and URL');
     setIsLoading(true);
 
+    const cleanSlug = siteSlug.toLowerCase().replace(/[^a-z0-9-]/g, '');
+
     const formData = new FormData();
     formData.append('name', siteName);
-    formData.append('slug', siteSlug.toLowerCase().replace(/[^a-z0-9-]/g, ''));
-
-    // 👇 Yahan colors append karein
+    formData.append('slug', cleanSlug);
     formData.append('navbarColor', navbarColor);
     formData.append('navTextColor', navTextColor);
 
@@ -52,6 +51,7 @@ function SiteDetailsContent() {
       setIsLoading(false);
     }
   };
+
   return (
     <div className='flex h-screen w-full bg-white font-sans text-black items-center justify-center'>
       <div className='max-w-md w-full p-10 border rounded-xl shadow-lg'>
@@ -75,23 +75,32 @@ function SiteDetailsContent() {
             />
           </div>
 
-          {/* Subdomain */}
+          {/* Subdomain / Site Path */}
           <div>
             <label className='text-sm font-semibold text-gray-600'>
-              Subdomain
+              Site URL
             </label>
             <div className='flex items-center mt-1'>
+              <span className='bg-gray-100 border border-r-0 p-3 rounded-l text-sm text-gray-600 whitespace-nowrap'>
+                /sites/
+              </span>
               <input
                 type='text'
                 value={siteSlug}
                 onChange={(e) => setSiteSlug(e.target.value)}
                 placeholder='my-brand'
-                className='w-full border p-3 rounded-l'
+                className='w-full border p-3'
               />
-              <span className='bg-gray-100 border border-l-0 p-3 rounded-r text-sm text-gray-600'>
-                .localhost
+              <span className='bg-gray-100 border border-l-0 p-3 rounded-r text-sm text-gray-600 whitespace-nowrap'>
+                /home
               </span>
             </div>
+            <p className='text-xs text-gray-400 mt-1.5'>
+              Your site will be live at{' '}
+              <span className='font-mono text-gray-600'>
+                weblogic-ymhx.onrender.com/sites/{siteSlug || 'your-site'}/home
+              </span>
+            </p>
           </div>
 
           {/* Logo Upload */}
@@ -110,7 +119,7 @@ function SiteDetailsContent() {
             </p>
           </div>
 
-          {/* 👇 Navbar Background Color */}
+          {/* Navbar Background Color */}
           <div>
             <label className='block text-sm font-bold mb-2'>
               Navbar Background Color
@@ -123,7 +132,7 @@ function SiteDetailsContent() {
             />
           </div>
 
-          {/* 👇 Navbar Text Color */}
+          {/* Navbar Text Color */}
           <div>
             <label className='block text-sm font-bold mb-2'>
               Navbar Text Color
@@ -159,7 +168,6 @@ function SiteDetailsContent() {
   );
 }
 
-// 👇 2. Naya Default Export (Suspense me wrap kiya)
 export default function SiteDetailsPage() {
   return (
     <Suspense

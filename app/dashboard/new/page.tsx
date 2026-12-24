@@ -226,12 +226,15 @@ export default function NewSiteWizard() {
                 />
               </div>
 
-              {/* Subdomain */}
+              {/* Site URL (path based) */}
               <div>
                 <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2'>
-                  Subdomain
+                  Site URL
                 </label>
                 <div className='flex rounded-xl border border-slate-300 overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500/30 focus-within:border-indigo-500 transition'>
+                  <span className='bg-slate-50 border-r border-slate-200 px-4 py-3 text-slate-500 font-medium text-sm flex items-center whitespace-nowrap'>
+                    /sites/
+                  </span>
                   <input
                     type='text'
                     value={subdomain}
@@ -241,14 +244,15 @@ export default function NewSiteWizard() {
                     required
                     disabled={isPublishing}
                   />
-                  <span className='bg-slate-50 border-l border-slate-200 px-4 py-3 text-slate-500 font-medium text-sm flex items-center'>
-                    .localhost
+                  <span className='bg-slate-50 border-l border-slate-200 px-4 py-3 text-slate-500 font-medium text-sm flex items-center whitespace-nowrap'>
+                    /home
                   </span>
                 </div>
                 <p className='text-xs text-slate-400 mt-1.5'>
                   Your site will be live at{' '}
                   <span className='font-mono text-slate-600'>
-                    {subdomain || 'your-site'}.localhost:3000
+                    weblogic-ymhx.onrender.com/sites/
+                    {subdomain || 'your-site'}/home
                   </span>
                 </p>
               </div>

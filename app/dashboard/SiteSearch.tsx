@@ -43,7 +43,7 @@ export default function SiteSearch({ sites }: { sites: Site[] }) {
           type='text'
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder='Search sites by name or subdomain...'
+          placeholder='Search sites by name or URL...'
           className='w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition'
         />
       </div>
@@ -80,12 +80,12 @@ export default function SiteSearch({ sites }: { sites: Site[] }) {
                       </span>
                     </div>
                     <a
-                      href={`http://${site.slug}.localhost:3000`}
+                      href={`/sites/${site.slug}/home`}
                       target='_blank'
                       rel='noopener noreferrer'
                       className='text-blue-600 text-xs font-semibold hover:underline inline-flex items-center gap-1 mt-1'
                     >
-                      {site.slug}.localhost:3000
+                      /sites/{site.slug}/home
                       <svg
                         className='w-3 h-3'
                         fill='none'

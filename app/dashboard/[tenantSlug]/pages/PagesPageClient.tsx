@@ -61,7 +61,7 @@ export default function PagesPageClient({
           </div>
 
           <a
-            href={`http://${tenantSlug}.localhost:3000`}
+            href={`/sites/${tenantSlug}/home`}
             target='_blank'
             rel='noreferrer'
             className='inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 px-5 py-2.5 rounded-xl font-semibold transition'

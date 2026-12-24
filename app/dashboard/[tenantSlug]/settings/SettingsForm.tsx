@@ -54,6 +54,7 @@ export default function SettingsForm({
       setSaving(false);
     }
   };
+
   return (
     <form
       onSubmit={handleSubmit}
@@ -75,12 +76,15 @@ export default function SettingsForm({
           />
         </div>
 
-        {/* Subdomain */}
+        {/* Site URL (path-based) */}
         <div>
           <label className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2'>
-            Subdomain
+            Site URL
           </label>
           <div className='flex rounded-xl border border-slate-300 overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500/30 focus-within:border-indigo-500 transition'>
+            <span className='bg-slate-50 border-r border-slate-200 px-4 py-3 text-slate-500 font-medium text-sm flex items-center whitespace-nowrap'>
+              /sites/
+            </span>
             <input
               type='text'
               value={slug}
@@ -89,10 +93,16 @@ export default function SettingsForm({
               required
               disabled={saving}
             />
-            <span className='bg-slate-50 border-l border-slate-200 px-4 py-3 text-slate-500 font-medium text-sm flex items-center'>
-              .localhost
+            <span className='bg-slate-50 border-l border-slate-200 px-4 py-3 text-slate-500 font-medium text-sm flex items-center whitespace-nowrap'>
+              /home
             </span>
           </div>
+          <p className='text-xs text-slate-400 mt-1.5'>
+            Your site is live at{' '}
+            <span className='font-mono text-slate-600'>
+              weblogic-ymhx.onrender.com/sites/{slug || 'your-site'}/home
+            </span>
+          </p>
         </div>
 
         {/* Logo */}
