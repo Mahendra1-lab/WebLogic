@@ -16,10 +16,9 @@ export default function FormFlowEmbed({
     const container = containerRef.current;
     if (!container || !formId) return;
 
-    // Har baar unique ID banayein taaki re-render par conflict na ho
     const uniqueId = `formflow-${formId}-${Math.random().toString(36).slice(2, 8)}`;
     container.id = uniqueId;
-    container.innerHTML = ''; // purana content clear karein
+    container.innerHTML = '';
 
     const initForm = () => {
       // @ts-ignore
@@ -35,12 +34,10 @@ export default function FormFlowEmbed({
       }
     };
 
-    // Agar script pehle se loaded hai toh seedha render karein
     // @ts-ignore
     if (window.FormFlow) {
       initForm();
     } else {
-      // Warna script load karein
       const existingScript = document.querySelector(
         'script[src="https://logicflow.logicmines.in/embed.js"]',
       );
@@ -58,9 +55,9 @@ export default function FormFlowEmbed({
   }, [formId]);
 
   return (
-    <div
-      ref={containerRef}
-      className='w-full min-h-[300px] py-6 flex justify-center'
-    />
+    <div className='w-full py-8 px-4 flex justify-center'>
+      {/* Yahan max-w-4xl se width control hoti hai */}
+      <div ref={containerRef} className='w-full max-w-4xl mx-auto' />
+    </div>
   );
 }

@@ -3994,18 +3994,59 @@ export const puckConfig: Config = {
     },
 
     // ✅ FORMFLOW — 3rd party form embed (Yahan se)
+
+    // ✅ FORMFLOW — 3rd party form embed with container width
     FormFlow: {
       fields: {
         formId: {
           type: 'text',
           label: 'FormFlow Form ID',
         },
+        containerWidth: {
+          type: 'select',
+          label: 'Container Width',
+          options: [
+            { label: 'Full Width (100%)', value: 'w-full' },
+            { label: 'Large (max-w-5xl)', value: 'max-w-5xl' },
+            { label: 'Medium (max-w-3xl)', value: 'max-w-3xl' },
+            { label: 'Small (max-w-xl)', value: 'max-w-xl' },
+          ],
+        },
+        paddingTop: {
+          type: 'select',
+          label: 'Padding Top',
+          options: [
+            { label: 'Small (pt-4)', value: 'pt-4' },
+            { label: 'Medium (pt-8)', value: 'pt-8' },
+            { label: 'Large (pt-16)', value: 'pt-16' },
+          ],
+        },
+        paddingBottom: {
+          type: 'select',
+          label: 'Padding Bottom',
+          options: [
+            { label: 'Small (pb-4)', value: 'pb-4' },
+            { label: 'Medium (pb-8)', value: 'pb-8' },
+            { label: 'Large (pb-16)', value: 'pb-16' },
+          ],
+        },
       },
       defaultProps: {
         formId: 'managerFinalApproval',
+        containerWidth: 'max-w-3xl',
+        paddingTop: 'pt-8',
+        paddingBottom: 'pb-16',
       },
       render: (props) => {
-        return <FormFlowEmbed formId={props.formId} />;
+        return (
+          <div
+            className={`w-full mx-auto px-4 ${props.paddingTop} ${props.paddingBottom}`}
+          >
+            <div className={`mx-auto w-full ${props.containerWidth}`}>
+              <FormFlowEmbed formId={props.formId} />
+            </div>
+          </div>
+        );
       },
     },
     // ✅ FORMFLOW — Yahan tak
