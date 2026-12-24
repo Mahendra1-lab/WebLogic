@@ -10,6 +10,7 @@ import FormBuilderUI from './FormBuilderUI';
 import SolarCalculatorUI from './SolarCalculatorUI';
 import BusinessHoursUI from './BusinessHoursUI';
 import RichTextField from './RichTextField'; // 👈 YE LINE ADD KAREIN
+import FormFlowEmbed from './FormFlowEmbed';
 
 // 👇 1. Animation Options
 const animationOptions = [
@@ -3991,6 +3992,23 @@ export const puckConfig: Config = {
         );
       },
     },
+
+    // ✅ FORMFLOW — 3rd party form embed (Yahan se)
+    FormFlow: {
+      fields: {
+        formId: {
+          type: 'text',
+          label: 'FormFlow Form ID',
+        },
+      },
+      defaultProps: {
+        formId: 'managerFinalApproval',
+      },
+      render: (props) => {
+        return <FormFlowEmbed formId={props.formId} />;
+      },
+    },
+    // ✅ FORMFLOW — Yahan tak
 
     // ✅ FORM BUILDER — Custom Form with Typography
   },

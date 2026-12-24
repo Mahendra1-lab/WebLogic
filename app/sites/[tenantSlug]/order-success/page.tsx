@@ -1,10 +1,12 @@
 'use client';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useParams } from 'next/navigation';
 import { Suspense } from 'react';
 import Link from 'next/link';
 
 function OrderSuccessContent() {
   const params = useSearchParams();
+  const routeParams = useParams();
+  const tenantSlug = routeParams?.tenantSlug as string;
   const orderId = params.get('orderId');
 
   return (
@@ -15,7 +17,7 @@ function OrderSuccessContent() {
         Your order has been placed. Order ID: <b>{orderId?.slice(0, 8)}</b>
       </p>
       <Link
-        href='/'
+        href={`/sites/${tenantSlug}/home`}
         className='inline-block bg-black text-white px-6 py-3 rounded-lg font-bold'
       >
         Continue Shopping

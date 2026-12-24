@@ -94,7 +94,7 @@ export default function CheckoutPage() {
             }),
           }).catch(() => {});
 
-          router.push(`/order-success?orderId=${order.id}`);
+          router.push(`/sites/${tenantSlug}/order-success?orderId=${order.id}`);
         },
         onFailure: (err) => {
           alert(err.message || 'Payment failed');
