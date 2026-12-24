@@ -11,36 +11,56 @@ export default function FormFlowEmbed({
   formId = 'managerFinalApproval',
 }: FormFlowEmbedProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const initialized = useRef(false);
 
   useEffect(() => {
-    if (initialized.current) return;
-    initialized.current = true;
-
     const container = containerRef.current;
     if (!container || !formId) return;
 
-    const script = document.createElement('script');
-    script.src = 'https://logicflow.logicmines.in/embed.js';
-    script.async = true;
+    // Har baar unique ID banayein taaki re-render par conflict na ho
+    const uniqueId = `formflow-${formId}-${Math.random().toString(36).slice(2, 8)}`;
+    container.id = uniqueId;
+    container.innerHTML = ''; // purana content clear karein
 
-    script.onload = () => {
+    const initForm = () => {
       // @ts-ignore
-      if (window.FormFlow) {
-        // @ts-ignore
-        window.FormFlow.createWidget(container, formId, {
-          mode: 'inline',
-        });
+      if (window.FormFlow && typeof window.FormFlow.render === 'function') {
+        try {
+          // @ts-ignore
+          window.FormFlow.render(`#${uniqueId}`, {
+            form: formId,
+          });
+        } catch (err) {
+          console.error('FormFlow render error:', err);
+        }
       }
     };
 
-    document.body.appendChild(script);
+    // Agar script pehle se loaded hai toh seedha render karein
+    // @ts-ignore
+    if (window.FormFlow) {
+      initForm();
+    } else {
+      // Warna script load karein
+      const existingScript = document.querySelector(
+        'script[src="https://logicflow.logicmines.in/embed.js"]',
+      );
 
-    return () => {
-      if (script.parentNode) script.parentNode.removeChild(script);
-      initialized.current = false;
-    };
+      if (existingScript) {
+        existingScript.addEventListener('load', initForm);
+      } else {
+        const script = document.createElement('script');
+        script.src = 'https://logicflow.logicmines.in/embed.js';
+        script.async = true;
+        script.onload = initForm;
+        document.body.appendChild(script);
+      }
+    }
   }, [formId]);
 
-  return <div ref={containerRef} className='w-full min-h-[400px]' />;
+  return (
+    <div
+      ref={containerRef}
+      className='w-full min-h-[300px] py-6 flex justify-center'
+    />
+  );
 }
