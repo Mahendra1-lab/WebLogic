@@ -106,7 +106,7 @@ export default async function ItemDetailPage({
   );
 
   // ====================================================
-  // ✅ RICH TEXT FORMATTER (Bold, Italic, Headings, Bullets, Padding)
+  // ✅ RICH TEXT FORMATTER
   // ====================================================
   const formatInline = (text: string) => {
     if (!text) return '';
@@ -136,7 +136,6 @@ export default async function ItemDetailPage({
           const trimmed = line.trim();
           if (!trimmed) return <div key={idx} className='h-2' />;
 
-          // Markdown Headings
           if (trimmed.startsWith('### ')) {
             return (
               <h3
@@ -171,7 +170,6 @@ export default async function ItemDetailPage({
             );
           }
 
-          // Emoji headings
           if (/^[📋✅🌞📅🎯🚀💡⚡🔹🔸]/.test(trimmed)) {
             return (
               <h3
@@ -182,7 +180,6 @@ export default async function ItemDetailPage({
             );
           }
 
-          // Bullet points
           if (/^([•\-\*])\s+/.test(trimmed) && !trimmed.startsWith('**')) {
             const content = trimmed.replace(/^([•\-\*])\s+/, '');
             return (
@@ -196,7 +193,6 @@ export default async function ItemDetailPage({
             );
           }
 
-          // Normal paragraph
           return (
             <p
               key={idx}
@@ -208,6 +204,13 @@ export default async function ItemDetailPage({
       </div>
     );
   };
+
+  // ✅ Checkout URL — price aur name pass karo
+  const checkoutHref = `/sites/${tenantSlug}/checkout?item=${encodeURIComponent(
+    slug,
+  )}&price=${encodeURIComponent(foundItem?.price || '')}&name=${encodeURIComponent(
+    foundItem?.title || '',
+  )}`;
 
   return (
     <div className='min-h-screen bg-white'>
@@ -286,9 +289,6 @@ export default async function ItemDetailPage({
             </section>
 
             <section className='max-w-4xl mx-auto px-6 py-16'>
-              {/* ✅ Rich formatted description (ONLY ONCE) */}
-
-              {/* ✅ Rich HTML description */}
               {foundItem.desc && (
                 <div
                   className='mb-14 pb-8 border-b border-gray-200 prose prose-lg max-w-none
@@ -304,7 +304,6 @@ export default async function ItemDetailPage({
                 />
               )}
 
-              {/* Features */}
               {foundItem.features && foundItem.features.length > 0 && (
                 <>
                   <h2 className='text-2xl font-bold text-gray-900 mb-6'>
@@ -333,7 +332,6 @@ export default async function ItemDetailPage({
                 </>
               )}
 
-              {/* Price */}
               {foundItem.price && (
                 <div className='mb-10'>
                   <p className='text-sm font-semibold text-gray-500 uppercase mb-1'>
@@ -345,10 +343,10 @@ export default async function ItemDetailPage({
                 </div>
               )}
 
-              {/* CTA Buttons */}
+              {/* CTA Buttons — updated checkout link */}
               <div className='flex gap-4'>
                 <Link
-                  href={`/sites/${tenantSlug}/checkout?item=${slug}`}
+                  href={checkoutHref}
                   className='inline-block bg-black text-white font-bold px-8 py-3 rounded-xl hover:bg-gray-800'
                 >
                   Buy Now

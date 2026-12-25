@@ -1,12 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { startPayment } from '@/lib/pay';
 
 export default function CheckoutPage() {
   const { tenantSlug } = useParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [loading, setLoading] = useState(false);
   const [method, setMethod] = useState<'ONLINE' | 'COD'>('ONLINE');
@@ -17,13 +18,28 @@ export default function CheckoutPage() {
     address: '',
   });
 
-  // 👇 Yahan cart items / total amount apne CartContext se lo
-  // Example:
-  // const { cart } = useCart();
-  // const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  // Demo ke liye hardcoded:
-  const cart: any[] = [];
-  const totalAmount = 999; // apne cart ke hisaab se change karo
+  // ✅ URL query se item, price, name lo
+  const itemSlug = searchParams.get('item') || '';
+  const itemPrice = searchParams.get('price') || '';
+  const itemName = searchParams.get('name') || '';
+
+  // Price ko number mein badlo (₹, $, comma hata kar)
+  const numericPrice = parseFloat(itemPrice.replace(/[^0-9.]/g, '')) || 0;
+
+  // Cart items (agar direct item click kiya hai toh ek item)
+  const cart: any[] =
+    itemSlug || numericPrice
+      ? [
+          {
+            name: itemName || itemSlug.replace(/-/g, ' '),
+            price: numericPrice,
+            quantity: 1,
+            slug: itemSlug,
+          },
+        ]
+      : [];
+
+  const totalAmount = numericPrice;
 
   const handleChange = (e: any) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -39,6 +55,7 @@ export default function CheckoutPage() {
     try {
       console.log('Razorpay loaded:', typeof (window as any).Razorpay);
       console.log('NEXT_PUBLIC key:', process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID);
+
       // 1. Order create karo
       const orderRes = await fetch('/api/orders', {
         method: 'POST',
@@ -224,7 +241,9 @@ export default function CheckoutPage() {
           <div className='bg-gray-50 p-4 rounded-xl flex justify-between items-center'>
             <span className='font-semibold text-gray-700'>Total Amount</span>
             <span className='text-2xl font-extrabold text-gray-900'>
-              ₹{totalAmount.toLocaleString('en-IN')}
+              {itemPrice
+                ? itemPrice
+                : `₹${totalAmount.toLocaleString('en-IN')}`}
             </span>
           </div>
 
@@ -237,7 +256,7 @@ export default function CheckoutPage() {
               ? 'Processing...'
               : method === 'COD'
                 ? 'Place Order (COD)'
-                : `Pay ₹${totalAmount.toLocaleString('en-IN')} & Order`}
+                : `Pay ${itemPrice || `₹${totalAmount.toLocaleString('en-IN')}`} & Order`}
           </button>
         </form>
       </div>
