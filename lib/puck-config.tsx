@@ -271,13 +271,18 @@ const ProductCardUI = ({
     });
   };
 
+  // ✅ YAHAN CHANGE KIYA GAYA HAI
   const handleLearnMore = () => {
     const slug = (title || labelTitle || 'item')
       .toLowerCase()
       .replace(/&/g, 'and')
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '');
-    window.location.href = `/item/${slug}`;
+
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const tenantSlug = pathParts[1] || '';
+
+    window.location.href = `/sites/${tenantSlug}/item/${slug}`;
   };
 
   return (
@@ -351,6 +356,7 @@ const ProductCardUI = ({
 
 const HorizontalProductCard = ({ product, enableCart, fontFamily }: any) => {
   const { addToCart } = useCart();
+
   const handleAdd = () => {
     addToCart({
       id: Math.random().toString(36).substr(2, 9),
@@ -360,6 +366,20 @@ const HorizontalProductCard = ({ product, enableCart, fontFamily }: any) => {
       quantity: 1,
     });
     alert(`${product.name || 'Product'} added to cart!`);
+  };
+
+  // ✅ YAHAN CHANGE KIYA GAYA HAI
+  const handleLearnMore = () => {
+    const slug = (product.name || 'item')
+      .toLowerCase()
+      .replace(/&/g, 'and')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const tenantSlug = pathParts[1] || '';
+
+    window.location.href = `/sites/${tenantSlug}/item/${slug}`;
   };
 
   return (
@@ -386,11 +406,7 @@ const HorizontalProductCard = ({ product, enableCart, fontFamily }: any) => {
           if (enableCart) {
             handleAdd();
           } else {
-            const slug = (product.name || 'item')
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, '-')
-              .replace(/^-|-$/g, '');
-            window.location.href = `/item/${slug}`;
+            handleLearnMore();
           }
         }}
         className='mt-4 w-full bg-black text-white text-sm font-medium py-2 rounded-lg hover:bg-gray-800 transition'
@@ -403,6 +419,7 @@ const HorizontalProductCard = ({ product, enableCart, fontFamily }: any) => {
 
 const ProductListItem = ({ item, enableCart }: any) => {
   const { addToCart } = useCart();
+
   const handleAdd = () => {
     addToCart({
       id: Math.random().toString(36).substr(2, 9),
@@ -412,6 +429,20 @@ const ProductListItem = ({ item, enableCart }: any) => {
       quantity: 1,
     });
     alert(`${item.name || 'Product'} added to cart!`);
+  };
+
+  // ✅ YAHAN CHANGE KIYA GAYA HAI
+  const handleLearnMore = () => {
+    const slug = (item.name || 'item')
+      .toLowerCase()
+      .replace(/&/g, 'and')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const tenantSlug = pathParts[1] || '';
+
+    window.location.href = `/sites/${tenantSlug}/item/${slug}`;
   };
 
   return (
@@ -438,11 +469,7 @@ const ProductListItem = ({ item, enableCart }: any) => {
           if (enableCart) {
             handleAdd();
           } else {
-            const slug = (item.name || 'item')
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, '-')
-              .replace(/^-|-$/g, '');
-            window.location.href = `/item/${slug}`;
+            handleLearnMore();
           }
         }}
         className='bg-black text-white px-4 py-2 rounded-lg text-sm'
@@ -3993,9 +4020,7 @@ export const puckConfig: Config = {
       },
     },
 
-    // ✅ FORMFLOW — 3rd party form embed (Yahan se)
-
-    // ✅ FORMFLOW — 3rd party form embed with container width
+    // ✅ FORMFLOW — 3rd party form embed
     FormFlow: {
       fields: {
         formId: {
@@ -4049,9 +4074,8 @@ export const puckConfig: Config = {
         );
       },
     },
-    // ✅ FORMFLOW — Yahan tak
 
-    // ✅ COLUMNS — Auto 1/2/3/4 Columns
+    // ✅ COLUMNS — 1 / 2 / 3 Column Layout
     Columns: {
       fields: {
         columns: {
@@ -4061,112 +4085,88 @@ export const puckConfig: Config = {
             { label: '1 Column', value: '1' },
             { label: '2 Columns', value: '2' },
             { label: '3 Columns', value: '3' },
-            { label: '4 Columns', value: '4' },
           ],
         },
         gap: {
           type: 'select',
-          label: 'Column Gap',
+          label: 'Gap Between Columns',
           options: [
             { label: 'Small (gap-4)', value: 'gap-4' },
             { label: 'Medium (gap-8)', value: 'gap-8' },
             { label: 'Large (gap-12)', value: 'gap-12' },
           ],
         },
-        paddingTop: {
-          type: 'select',
-          label: 'Padding Top',
-          options: [
-            { label: 'None', value: 'pt-0' },
-            { label: 'Small', value: 'pt-4' },
-            { label: 'Medium', value: 'pt-8' },
-            { label: 'Large', value: 'pt-16' },
-          ],
-        },
-        paddingBottom: {
-          type: 'select',
-          label: 'Padding Bottom',
-          options: [
-            { label: 'None', value: 'pb-0' },
-            { label: 'Small', value: 'pb-4' },
-            { label: 'Medium', value: 'pb-8' },
-            { label: 'Large', value: 'pb-16' },
-          ],
-        },
-        bgColor: {
-          type: 'custom',
-          label: 'Background Color',
-          render: ({ value, onChange }: any) => (
-            <ColorPickerField value={value} onChange={onChange} />
-          ),
-        },
+        ...spacingFields,
       },
       defaultProps: {
-        columns: '3',
+        columns: '2',
         gap: 'gap-8',
-        paddingTop: 'pt-8',
-        paddingBottom: 'pb-8',
-        bgColor: 'transparent',
+        ...spacingDefaults,
       },
       render: (props) => {
-        const count = Math.min(Math.max(parseInt(props.columns || '3'), 1), 4);
+        const num = Math.min(
+          Math.max(parseInt(props.columns || '2', 10), 1),
+          3,
+        );
         const gridCols =
-          count === 1
+          num === 1
             ? 'grid-cols-1'
-            : count === 2
+            : num === 2
               ? 'grid-cols-1 md:grid-cols-2'
-              : count === 3
-                ? 'grid-cols-1 md:grid-cols-3'
-                : 'grid-cols-1 md:grid-cols-4';
-
-        const zones = Array.from({ length: count }, (_, i) => i + 1);
+              : 'grid-cols-1 md:grid-cols-3';
 
         return (
-          <div
-            className={`w-full ${props.paddingTop} ${props.paddingBottom}`}
-            style={{ backgroundColor: props.bgColor }}
-          >
-            <div className='max-w-7xl mx-auto px-4'>
-              <div className={`grid ${gridCols} ${props.gap}`}>
-                {zones.map((num) => (
-                  <div
-                    key={num}
-                    className='min-h-[100px] border border-dashed border-gray-400 rounded-lg p-2'
-                  >
-                    <DropZone zone={`column-${num}`} />
-                  </div>
-                ))}
-              </div>
+          <SpacingWrapper {...props}>
+            <div
+              className={`w-full max-w-7xl mx-auto px-4 grid ${gridCols} ${props.gap} items-stretch`}
+            >
+              {Array.from({ length: num }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className='w-full min-w-0 min-h-[120px] flex flex-col'
+                >
+                  <DropZone zone={`column-${idx + 1}`} />
+                </div>
+              ))}
             </div>
-          </div>
+          </SpacingWrapper>
         );
       },
     },
-    // ✅ COLUMN — Single Column Item (jo Columns ke andar drop hoga)
+
+    // ✅ COLUMN ITEM — Single Column Item
     ColumnItem: {
       fields: {
         verticalAlign: {
           type: 'select',
-          label: 'Vertical Alignment',
+          label: 'Vertical Align',
           options: [
-            { label: 'Top', value: 'items-start' },
-            { label: 'Center', value: 'items-center' },
-            { label: 'Bottom', value: 'items-end' },
+            { label: 'Top', value: 'justify-start' },
+            { label: 'Center', value: 'justify-center' },
+            { label: 'Bottom', value: 'justify-end' },
           ],
         },
+        paddingTop: spacingFields.paddingTop,
+        paddingBottom: spacingFields.paddingBottom,
       },
       defaultProps: {
-        verticalAlign: 'items-start',
+        verticalAlign: 'justify-start',
+        paddingTop: 'pt-0',
+        paddingBottom: 'pb-0',
       },
       render: (props) => {
         return (
-          <div className={`flex flex-col ${props.verticalAlign} w-full`}>
-            <DropZone zone='column-content' />
+          <div
+            className={`flex flex-col w-full min-h-[120px] h-full ${props.verticalAlign} ${props.paddingTop} ${props.paddingBottom}`}
+          >
+            <DropZone zone='column-item-content' />
           </div>
         );
       },
     },
   },
+
+  // ✅ COLUMN — Single Column Item (jo Columns ke andar drop hoga)
 
   // ✅ BUSINESS HOURS + TIME SLOT BOOKING
 
