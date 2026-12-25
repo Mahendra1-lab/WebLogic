@@ -43,32 +43,56 @@ export async function POST(req: Request) {
       },
     });
 
-    // 👇 EMAIL BHEJEIN
+    let emailResult = { sent: false, error: null as any };
+    let whatsappResult = { sent: false, error: null as any };
+
+    // 👇 EMAIL BHEJEIN — Resend ka { data, error } properly check karein
     try {
-      await resend.emails.send({
+      const { data, error } = await resend.emails.send({
         from: 'onboarding@resend.dev',
-        to: customerEmail,
+        to: [customerEmail, 'msdesigner2011@gmail.com'], // apni email bhi add karein
         subject: `Order Confirmation - ${tenant.name}`,
-        html: `<h2>Thank you ${customerName}!</h2><p>Your order of $${totalAmount} is confirmed.</p>`,
+        html: `<h2>Thank you ${customerName}!</h2><p>Your order of ₹${totalAmount} is confirmed.</p>`,
       });
-      console.log('✅ Email sent!');
-    } catch (emailError) {
-      console.error('❌ Email failed:', emailError);
+
+      if (error) {
+        console.error('❌ Resend error:', error);
+        emailResult = { sent: false, error };
+      } else {
+        console.log('✅ Email sent! ID:', data?.id);
+        emailResult = { sent: true, error: null };
+      }
+    } catch (emailError: any) {
+      console.error('❌ Email exception:', emailError);
+      emailResult = { sent: false, error: emailError?.message || 'Exception' };
     }
 
     // 👇 WHATSAPP BHEJEIN
     try {
       await twilioClient.messages.create({
-        body: `Hi ${customerName}, aapka order (Total: $${totalAmount}) ${tenant.name} par place ho gaya hai. Delivery address: ${address}. Thank you!`,
-        from: 'whatsapp:+17372508034', // 👈 Twilio ka naya Sandbox Number
-        to: 'whatsapp:+919024766145', // 👈 Aapka verified number
+        body: `Hi ${customerName}, aapka order (Total: ₹${totalAmount}) ${tenant.name} par place ho gaya hai. Delivery address: ${address}. Thank you!`,
+        from: 'whatsapp:+17372508034',
+        to: `whatsapp:${customerPhone || '+919024766145'}`,
       });
-      console.log('✅ WhatsApp sent to +919024766145!');
-    } catch (whatsappError) {
+      console.log('✅ WhatsApp sent!');
+      whatsappResult = { sent: true, error: null };
+    } catch (whatsappError: any) {
       console.error('❌ WhatsApp failed:', whatsappError);
+      whatsappResult = {
+        sent: false,
+        error: whatsappError?.message || 'Exception',
+      };
     }
 
-    return NextResponse.json({ success: true, orderId: order.id });
+    // 🔍 DEBUG info — frontend ko bhi bhejo
+    return NextResponse.json({
+      success: true,
+      orderId: order.id,
+      emailSent: emailResult.sent,
+      emailError: emailResult.error,
+      whatsappSent: whatsappResult.sent,
+      whatsappError: whatsappResult.error,
+    });
   } catch (error: any) {
     console.error('Checkout Error:', error);
     return NextResponse.json(
